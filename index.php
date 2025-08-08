@@ -181,21 +181,49 @@
 
     // Contador regressivo (exemplo: 3 dias a partir de agora)
     // Troque `target` para a data que preferir: new Date('2025-08-12T10:00:00')
-    const target = new Date(Date.now() + 3*24*60*60*1000);
-    function tick(){
-      const now = new Date();
-      let diff = Math.max(0, target - now);
-      const d = Math.floor(diff / (1000*60*60*24));
-      diff -= d*(1000*60*60*24);
-      const h = Math.floor(diff / (1000*60*60)); diff -= h*(1000*60*60);
-      const m = Math.floor(diff / (1000*60)); diff -= m*(1000*60);
-      const s = Math.floor(diff / 1000);
-      document.getElementById('d').textContent = String(d).padStart(2,'0');
-      document.getElementById('h').textContent = String(h).padStart(2,'0');
-      document.getElementById('m').textContent = String(m).padStart(2,'0');
-      document.getElementById('s').textContent = String(s).padStart(2,'0');
-    }
-    tick(); setInterval(tick,1000);
+// Definindo o início e o fim da manutenção (08/08/2025 00:00 até 11/08/2025 13:00)
+const start = new Date('2025-08-08T00:00:00');
+const target = new Date('2025-08-11T13:00:00');
+
+function tick() {
+  const now = new Date();
+  
+  // Se ainda não chegou no início, mostra o tempo até o começo da manutenção
+  if (now < start) {
+    let diff = start - now;
+    const d = Math.floor(diff / (1000*60*60*24));
+    diff -= d*(1000*60*60*24);
+    const h = Math.floor(diff / (1000*60*60)); diff -= h*(1000*60*60);
+    const m = Math.floor(diff / (1000*60)); diff -= m*(1000*60);
+    const s = Math.floor(diff / 1000);
+    document.getElementById('d').textContent = String(d).padStart(2,'0');
+    document.getElementById('h').textContent = String(h).padStart(2,'0');
+    document.getElementById('m').textContent = String(m).padStart(2,'0');
+    document.getElementById('s').textContent = String(s).padStart(2,'0');
+  }
+  // Se já estiver na manutenção, mostra o tempo até o fim
+  else if (now >= start && now <= target) {
+    let diff = target - now;
+    const d = Math.floor(diff / (1000*60*60*24));
+    diff -= d*(1000*60*60*24);
+    const h = Math.floor(diff / (1000*60*60)); diff -= h*(1000*60*60);
+    const m = Math.floor(diff / (1000*60)); diff -= m*(1000*60);
+    const s = Math.floor(diff / 1000);
+    document.getElementById('d').textContent = String(d).padStart(2,'0');
+    document.getElementById('h').textContent = String(h).padStart(2,'0');
+    document.getElementById('m').textContent = String(m).padStart(2,'0');
+    document.getElementById('s').textContent = String(s).padStart(2,'0');
+  }
+  // Depois do fim da manutenção
+  else {
+    document.getElementById('d').textContent = '00';
+    document.getElementById('h').textContent = '00';
+    document.getElementById('m').textContent = '00';
+    document.getElementById('s').textContent = '00';
+  }
+}
+tick();
+setInterval(tick, 1000);
 
     // Botões mock
     document.getElementById('notifyBtn').addEventListener('click',()=>{
